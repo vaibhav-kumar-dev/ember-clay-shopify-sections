@@ -1,0 +1,31 @@
+{
+  "sections": {
+    "countdown": {
+      "type": "ec-announcement",
+      "settings": { "message": "Winter kiln sale: 20% off everything", "ends_at": "2026-12-24T23:59:00-06:00", "link": "/collections/all", "link_label": "Shop the sale" }
+    },
+    "scene": {
+      "type": "ec-shoppable-scene",
+      "blocks": {
+        "spot-mug": { "type": "hotspot", "settings": { "product": "tide-mug", "x": 22, "y": 58 } },
+        "spot-bowl": { "type": "hotspot", "settings": { "product": "harbor-bowl", "x": 45, "y": 66 } },
+        "spot-plate": { "type": "hotspot", "settings": { "product": "dune-plate", "x": 65, "y": 77 } }
+      },
+      "block_order": ["spot-mug", "spot-bowl", "spot-plate"],
+      "settings": { "heading": "Set the table" }
+    },
+    "bundle": {
+      "type": "ec-bundle-builder",
+      "settings": { "collection": "everyday", "tier1_qty": 2, "tier1_pct": 10, "tier2_qty": 3, "tier2_pct": 15 }
+    },
+    "faq": {
+      "type": "ec-faq",
+      "blocks": {
+        "q-dishwasher": { "type": "question", "settings": { "question": "Is it dishwasher safe?", "answer": "<p>Yes. Every piece is safe in the dishwasher and the microwave.</p>" } }
+      },
+      "block_order": ["q-dishwasher"],
+      "settings": { "heading": "Good to know" }
+    }
+  },
+  "order": ["countdown", "scene", "bundle", "faq"]
+}
