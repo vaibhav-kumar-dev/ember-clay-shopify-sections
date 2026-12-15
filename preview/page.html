@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember &amp; Clay: custom Shopify sections (live preview)</title>
+<meta name="description" content="Four custom Shopify sections and a snippet: countdown bar, shoppable scene, bundle builder with savings tiers, and FAQ with structured data. Rendered from the real Liquid files.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f3c88'/%3E%3Cpath d='M9 11h12v9a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z' fill='%23fff'/%3E%3Cpath d='M21 13h1.5a3 3 0 0 1 0 6H21' stroke='%23fff' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/ec-sections.css">
+<style>
+  @font-face { font-family: "Assistant"; src: url(assets/fonts/assistant-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Assistant"; src: url(assets/fonts/assistant-600.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+  @font-face { font-family: "Assistant"; src: url(assets/fonts/assistant-700.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+  :root { --page-width: 1200px; --page-padding: 24px; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 400 16.5px/1.55 "Assistant", system-ui, sans-serif; color: #1d1f21; background: #fff; }
+  .pv-note { margin: 0; background: #1d1f21; color: #e8ece9; font-size: 14px; padding: 8px 24px; text-align: center; }
+  .pv-note a { color: #fff; }
+  .pv-head { border-bottom: 1px solid #e6eae7; }
+  .pv-head .ec-wrap { display: flex; align-items: center; gap: 28px; height: 72px; }
+  .pv-logo { font-weight: 700; font-size: 24px; letter-spacing: -.02em; text-decoration: none; color: inherit; }
+  .pv-logo span { color: #1f3c88; }
+  .pv-nav { display: flex; gap: 22px; margin-right: auto; font-size: 15.5px; }
+  .pv-nav a { color: inherit; text-decoration: none; opacity: .8; }
+  .pv-cart { position: relative; display: inline-flex; width: 40px; height: 40px; align-items: center; justify-content: center; }
+  .pv-cart b { position: absolute; top: 0; right: -2px; min-width: 20px; height: 20px; border-radius: 10px; background: #1f3c88; color: #fff; font-size: 12px; display: grid; place-items: center; padding: 0 5px; }
+  .pv-cart b[data-cart-count="0"] { display: none; }
+  .pv-foot { background: #1d1f21; color: #cfd6d1; padding: 36px 0; font-size: 15px; }
+  .pv-foot a { color: #fff; }
+  .pv-foot p { margin: 0 0 6px; }
+  @media (max-width: 700px) { .pv-nav { display: none; } .pv-head .ec-wrap { justify-content: space-between; } }
+</style>
+<script>window.EC_PREVIEW = true;</script>
+</head>
+<body>
+<p class="pv-note">Live preview of four custom Shopify sections, rendered from the real Liquid files with made-up products. <a href="https://github.com/vaibhav-kumar-dev/ember-clay-shopify-sections">See the code</a></p>
+{{ ec-announcement }}
+<header class="pv-head">
+  <div class="ec-wrap">
+    <a class="pv-logo" href="#">Ember <span>&amp;</span> Clay</a>
+    <nav class="pv-nav" aria-label="Main"><a href="#scene">Shop the table</a><a href="#bundle">Starter sets</a><a href="#faq">Care</a></nav>
+    <span class="pv-cart" aria-label="Cart">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+      <b data-cart-count="0">0</b>
+    </span>
+  </div>
+</header>
+<main>
+  <div id="scene">{{ ec-shoppable-scene }}</div>
+  <div id="bundle">{{ ec-bundle-builder }}</div>
+  <div id="faq">{{ ec-faq }}</div>
+</main>
+<footer class="pv-foot">
+  <div class="ec-wrap">
+    <p>Ember &amp; Clay, its products and prices are made up for this demo.</p>
+    <p>Sections built by Vaibhav Kumar. Code on <a href="https://github.com/vaibhav-kumar-dev/ember-clay-shopify-sections">GitHub</a>.</p>
+  </div>
+</footer>
+<script>
+  document.addEventListener("ec:cart", function (e) {
+    var b = document.querySelector(".pv-cart b");
+    b.textContent = e.detail.item_count;
+    b.setAttribute("data-cart-count", e.detail.item_count);
+  });
+</script>
+</body>
+</html>
