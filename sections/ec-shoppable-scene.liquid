@@ -1,0 +1,75 @@
+{%- comment -%}
+  Shoppable scene: one photo with product hotspots. Each hotspot is a block,
+  placed by percentage so it stays on the right spot at every screen size.
+{%- endcomment -%}
+{{ 'ec-sections.css' | asset_url | stylesheet_tag }}
+<section class="ec-scene" id="ec-scene-{{ section.id }}" data-ec-scene data-cart-add="{{ routes.cart_add_url }}">
+  <div class="ec-wrap">
+    <header class="ec-scene__head">
+      <h2 class="ec-h2">{{ section.settings.heading | escape }}</h2>
+      {%- if section.settings.text != blank -%}<p>{{ section.settings.text | escape }}</p>{%- endif -%}
+    </header>
+    <div class="ec-scene__stage">
+      {%- if section.settings.image != blank -%}
+        {{ section.settings.image | image_url: width: 1600 | image_tag: class: 'ec-scene__img', loading: 'lazy', widths: '600, 900, 1200, 1600', sizes: '100vw' }}
+      {%- else -%}
+        {{ 'lifestyle-1' | placeholder_svg_tag: 'ec-scene__img' }}
+      {%- endif -%}
+
+      {%- for block in section.blocks -%}
+        {%- assign product = block.settings.product -%}
+        {%- if product == blank -%}{%- continue -%}{%- endif -%}
+        {%- assign variant = product.selected_or_first_available_variant -%}
+        <div class="ec-spot" style="--x: {{ block.settings.x }}%; --y: {{ block.settings.y }}%;" {{ block.shopify_attributes }}>
+          <button
+            type="button"
+            class="ec-spot__dot"
+            aria-expanded="false"
+            aria-controls="ec-pop-{{ block.id }}"
+            aria-label="{{ product.title | escape }}, {{ variant.price | money_without_trailing_zeros }}"
+          ><span aria-hidden="true">+</span></button>
+          <div class="ec-pop{% if block.settings.x > 60 %} ec-pop--left{% endif %}" id="ec-pop-{{ block.id }}" hidden>
+            {{ product.featured_image | image_url: width: 240 | image_tag: loading: 'lazy', alt: product.featured_image.alt, class: 'ec-pop__img' }}
+            <div class="ec-pop__body">
+              <a class="ec-pop__title" href="{{ product.url }}">{{ product.title | escape }}</a>
+              <span class="ec-pop__price">{{ variant.price | money }}</span>
+              {%- if variant.available -%}
+                <button type="button" class="ec-btn ec-btn--small" data-add-variant="{{ variant.id }}" data-price="{{ variant.price }}">Add to cart</button>
+              {%- else -%}
+                <span class="ec-pop__sold">Sold out</span>
+              {%- endif -%}
+            </div>
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+<script src="{{ 'ec-cart.js' | asset_url }}" defer></script>
+<script src="{{ 'ec-scene.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Shoppable scene",
+  "tag": "section",
+  "class": "ec-section-scene",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Set the table" },
+    { "type": "text", "id": "text", "label": "Text", "default": "Tap a dot to see the piece." },
+    { "type": "image_picker", "id": "image", "label": "Photo" }
+  ],
+  "blocks": [
+    {
+      "type": "hotspot",
+      "name": "Hotspot",
+      "limit": 8,
+      "settings": [
+        { "type": "product", "id": "product", "label": "Product" },
+        { "type": "range", "id": "x", "label": "Across (%)", "min": 0, "max": 100, "step": 1, "default": 50 },
+        { "type": "range", "id": "y", "label": "Down (%)", "min": 0, "max": 100, "step": 1, "default": 50 }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Shoppable scene", "blocks": [{ "type": "hotspot" }, { "type": "hotspot" }] }]
+}
+{% endschema %}

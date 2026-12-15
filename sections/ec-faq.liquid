@@ -1,0 +1,63 @@
+{%- comment -%}
+  FAQ with accordion and FAQPage structured data, so the questions can show
+  in Google results. Uses <details>, so it works without JavaScript.
+{%- endcomment -%}
+{{ 'ec-sections.css' | asset_url | stylesheet_tag }}
+<section class="ec-faq" id="ec-faq-{{ section.id }}">
+  <div class="ec-wrap ec-faq__wrap">
+    <header>
+      <h2 class="ec-h2">{{ section.settings.heading | escape }}</h2>
+      {%- if section.settings.text != blank -%}<p>{{ section.settings.text | escape }}</p>{%- endif -%}
+    </header>
+    <div class="ec-faq__list">
+      {%- for block in section.blocks -%}
+        <details class="ec-faq__item" {{ block.shopify_attributes }}{% if forloop.first and section.settings.open_first %} open{% endif %}>
+          <summary>{{ block.settings.question | escape }}</summary>
+          <div class="ec-faq__answer">{{ block.settings.answer }}</div>
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+  {%- if section.settings.schema and section.blocks.size > 0 -%}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {%- for block in section.blocks -%}
+            {
+              "@type": "Question",
+              "name": {{ block.settings.question | json }},
+              "acceptedAnswer": { "@type": "Answer", "text": {{ block.settings.answer | strip_html | json }} }
+            }{% unless forloop.last %},{% endunless %}
+          {%- endfor -%}
+        ]
+      }
+    </script>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "FAQ",
+  "tag": "section",
+  "class": "ec-section-faq",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Good to know" },
+    { "type": "text", "id": "text", "label": "Text" },
+    { "type": "checkbox", "id": "open_first", "label": "Open the first question", "default": true },
+    { "type": "checkbox", "id": "schema", "label": "Add FAQ structured data for Google", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "Is it dishwasher safe?" },
+        { "type": "richtext", "id": "answer", "label": "Answer", "default": "<p>Yes. Every piece is fired to 1,240°C and safe in the dishwasher and microwave.</p>" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "FAQ", "blocks": [{ "type": "question" }] }]
+}
+{% endschema %}

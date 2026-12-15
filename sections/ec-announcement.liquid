@@ -1,0 +1,40 @@
+{%- comment -%}
+  Announcement bar with a live countdown. Hides itself when the sale is over
+  or when the shopper closes it (for the rest of their visit).
+{%- endcomment -%}
+{{ 'ec-sections.css' | asset_url | stylesheet_tag }}
+<div
+  class="ec-announce"
+  id="ec-announce-{{ section.id }}"
+  data-ec-countdown
+  data-ends="{{ section.settings.ends_at | escape }}"
+  data-key="ec-announce-{{ section.id }}"
+  style="--ec-bg: {{ section.settings.background }}; --ec-fg: {{ section.settings.text_color }};"
+>
+  <p class="ec-announce__text">
+    <span>{{ section.settings.message | escape }}</span>
+    <span class="ec-announce__clock" data-clock></span>
+    {%- if section.settings.link != blank -%}
+      <a href="{{ section.settings.link }}">{{ section.settings.link_label | escape }}</a>
+    {%- endif -%}
+  </p>
+  <button type="button" class="ec-announce__close" aria-label="Close" data-dismiss>&times;</button>
+</div>
+<script src="{{ 'ec-countdown.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Countdown bar",
+  "tag": "section",
+  "class": "ec-section-announce",
+  "settings": [
+    { "type": "text", "id": "message", "label": "Message", "default": "Winter kiln sale: 20% off everything" },
+    { "type": "text", "id": "ends_at", "label": "Sale ends", "info": "Date and time with the store's offset, for example 2026-12-24T23:59:00-06:00", "default": "2026-12-24T23:59:00-06:00" },
+    { "type": "url", "id": "link", "label": "Link" },
+    { "type": "text", "id": "link_label", "label": "Link text", "default": "Shop the sale" },
+    { "type": "color", "id": "background", "label": "Background", "default": "#1f3c88" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#ffffff" }
+  ],
+  "presets": [{ "name": "Countdown bar" }]
+}
+{% endschema %}

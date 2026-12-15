@@ -1,0 +1,103 @@
+{%- comment -%}
+  Bundle builder. Shoppers pick pieces from a collection; the discount grows
+  with the number of pieces. The discount itself is applied at checkout by an
+  automatic discount (or a Shopify Function) set up to match these tiers. Each
+  line is added with the property _bundle so that discount can find it.
+{%- endcomment -%}
+{{ 'ec-sections.css' | asset_url | stylesheet_tag }}
+{%- assign collection = section.settings.collection -%}
+<section
+  class="ec-bundle"
+  id="ec-bundle-{{ section.id }}"
+  data-ec-bundle
+  data-bundle-name="{{ section.settings.bundle_name | escape }}"
+  data-max="{{ section.settings.max_pieces }}"
+  data-tiers='[{"qty":{{ section.settings.tier1_qty }},"pct":{{ section.settings.tier1_pct }}},{"qty":{{ section.settings.tier2_qty }},"pct":{{ section.settings.tier2_pct }}}]'
+  data-cart-add="{{ routes.cart_add_url }}"
+  style="--ec-accent: {{ section.settings.accent }};"
+>
+  <div class="ec-wrap">
+    <header class="ec-bundle__head">
+      <h2 class="ec-h2">{{ section.settings.heading | escape }}</h2>
+      <p>{{ section.settings.text | escape }}</p>
+      <ol class="ec-tiers" aria-label="Savings">
+        <li data-tier="0"><b>{{ section.settings.tier1_qty }} pieces</b> save {{ section.settings.tier1_pct }}%</li>
+        <li data-tier="1"><b>{{ section.settings.tier2_qty }} pieces</b> save {{ section.settings.tier2_pct }}%</li>
+      </ol>
+    </header>
+
+    <div class="ec-bundle__body">
+      <fieldset class="ec-bundle__grid">
+        <legend class="ec-visually-hidden">Choose your pieces</legend>
+        {%- if collection == blank or collection.products.size == 0 -%}
+          <p class="ec-empty">Pick a collection for this section in the theme editor.</p>
+        {%- endif -%}
+        {%- for product in collection.products limit: section.settings.limit -%}
+          {%- assign variant = product.selected_or_first_available_variant -%}
+          <label class="ec-pick{% unless variant.available %} is-sold-out{% endunless %}">
+            <input
+              type="checkbox"
+              value="{{ variant.id }}"
+              data-price="{{ variant.price }}"
+              data-title="{{ product.title | escape }}"
+              {% unless variant.available %}disabled{% endunless %}
+            >
+            <span class="ec-pick__media">
+              {{ product.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', alt: product.featured_image.alt, widths: '300, 450, 600', sizes: '(min-width: 990px) 240px, 45vw' }}
+              <span class="ec-pick__tick" aria-hidden="true"></span>
+            </span>
+            <span class="ec-pick__title">{{ product.title | escape }}</span>
+            <span class="ec-pick__meta">
+              {%- if variant.available -%}{{ variant.price | money }}{%- else -%}Sold out{%- endif -%}
+            </span>
+          </label>
+        {%- endfor -%}
+      </fieldset>
+
+      <aside class="ec-bundle__summary" aria-live="polite">
+        <p class="ec-bundle__count" data-count>Pick up to {{ section.settings.max_pieces }} pieces</p>
+        <ul class="ec-bundle__list" data-list></ul>
+        <dl class="ec-bundle__totals">
+          <div><dt>Pieces</dt><dd data-subtotal>{{ 0 | money }}</dd></div>
+          <div class="ec-bundle__save" data-save-row hidden><dt>Bundle saving</dt><dd data-save></dd></div>
+          <div class="ec-bundle__total"><dt>You pay</dt><dd data-total>{{ 0 | money }}</dd></div>
+        </dl>
+        <p class="ec-bundle__hint" data-hint>Add {{ section.settings.tier1_qty }} pieces to save {{ section.settings.tier1_pct }}%.</p>
+        <button type="button" class="ec-btn" data-add disabled>{{ section.settings.button_label | escape }}</button>
+        <p class="ec-bundle__msg" data-msg role="status"></p>
+        {%- if section.settings.show_shipping -%}
+          {% render 'ec-free-shipping-bar', threshold: section.settings.free_shipping_cents %}
+        {%- endif -%}
+      </aside>
+    </div>
+  </div>
+</section>
+<script src="{{ 'ec-cart.js' | asset_url }}" defer></script>
+<script src="{{ 'ec-bundle.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Bundle builder",
+  "tag": "section",
+  "class": "ec-section-bundle",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Build a starter set" },
+    { "type": "text", "id": "text", "label": "Text", "default": "Mix and match any pieces. The more you pick, the more you save." },
+    { "type": "collection", "id": "collection", "label": "Collection to pick from" },
+    { "type": "range", "id": "limit", "label": "Products shown", "min": 3, "max": 12, "step": 1, "default": 8 },
+    { "type": "range", "id": "max_pieces", "label": "Most pieces in one bundle", "min": 2, "max": 8, "step": 1, "default": 4 },
+    { "type": "header", "content": "Savings tiers" },
+    { "type": "range", "id": "tier1_qty", "label": "First tier, pieces", "min": 2, "max": 6, "step": 1, "default": 2 },
+    { "type": "range", "id": "tier1_pct", "label": "First tier, % off", "min": 5, "max": 30, "step": 1, "unit": "%", "default": 10 },
+    { "type": "range", "id": "tier2_qty", "label": "Second tier, pieces", "min": 3, "max": 8, "step": 1, "default": 3 },
+    { "type": "range", "id": "tier2_pct", "label": "Second tier, % off", "min": 5, "max": 40, "step": 1, "unit": "%", "default": 15 },
+    { "type": "paragraph", "content": "Set up an automatic discount with the same tiers. It can match line items with the _bundle property." },
+    { "type": "text", "id": "bundle_name", "label": "Bundle name saved on each line", "default": "starter-set" },
+    { "type": "text", "id": "button_label", "label": "Button text", "default": "Add set to cart" },
+    { "type": "checkbox", "id": "show_shipping", "label": "Show free shipping progress", "default": true },
+    { "type": "number", "id": "free_shipping_cents", "label": "Free shipping from (in cents)", "default": 7500 },
+    { "type": "color", "id": "accent", "label": "Accent", "default": "#1f3c88" }
+  ],
+  "presets": [{ "name": "Bundle builder" }]
+}
+{% endschema %}
