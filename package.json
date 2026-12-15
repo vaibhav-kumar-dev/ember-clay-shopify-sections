@@ -1,0 +1,15 @@
+{
+  "name": "ember-clay-shopify-sections",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "check": "node tests/check.mjs",
+    "preview": "node preview/build.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/assistant": "^5.2.5",
+    "liquidjs": "^10.21.0"
+  },
+  "license": "MIT"
+}
