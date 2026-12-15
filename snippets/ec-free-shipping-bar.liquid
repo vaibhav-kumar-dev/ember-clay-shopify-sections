@@ -1,0 +1,22 @@
+{%- comment -%}
+  Free shipping progress. Usage: {% render 'ec-free-shipping-bar', threshold: 7500 %}
+  threshold is in cents. ec-cart.js updates it after items are added.
+{%- endcomment -%}
+{%- liquid
+  assign goal = threshold | default: 7500
+  assign remaining = goal | minus: cart.total_price
+  assign pct = cart.total_price | times: 100 | divided_by: goal
+  if pct > 100
+    assign pct = 100
+  endif
+-%}
+<div class="ec-ship" data-ec-ship data-threshold="{{ goal }}">
+  <p class="ec-ship__text" data-ship-text>
+    {%- if remaining > 0 -%}
+      Spend <b>{{ remaining | money }}</b> more for free shipping
+    {%- else -%}
+      Your order ships free
+    {%- endif -%}
+  </p>
+  <div class="ec-ship__bar" aria-hidden="true"><span data-ship-fill style="width: {{ pct }}%"></span></div>
+</div>
