@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember &amp; Clay: custom Shopify sections (live preview)</title>
+<meta name="description" content="Four custom Shopify sections and a snippet: countdown bar, shoppable scene, bundle builder with savings tiers, and FAQ with structured data. Rendered from the real Liquid files.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f3c88'/%3E%3Cpath d='M9 11h12v9a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z' fill='%23fff'/%3E%3Cpath d='M21 13h1.5a3 3 0 0 1 0 6H21' stroke='%23fff' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/ec-sections.css">
+<style>
+  @font-face { font-family: "Assistant"; src: url(assets/fonts/assistant-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Assistant"; src: url(assets/fonts/assistant-600.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+  @font-face { font-family: "Assistant"; src: url(assets/fonts/assistant-700.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+  :root { --page-width: 1200px; --page-padding: 24px; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 400 16.5px/1.55 "Assistant", system-ui, sans-serif; color: #1d1f21; background: #fff; }
+  .pv-note { margin: 0; background: #1d1f21; color: #e8ece9; font-size: 14px; padding: 8px 24px; text-align: center; }
+  .pv-note a { color: #fff; }
+  .pv-head { border-bottom: 1px solid #e6eae7; }
+  .pv-head .ec-wrap { display: flex; align-items: center; gap: 28px; height: 72px; }
+  .pv-logo { font-weight: 700; font-size: 24px; letter-spacing: -.02em; text-decoration: none; color: inherit; }
+  .pv-logo span { color: #1f3c88; }
+  .pv-nav { display: flex; gap: 22px; margin-right: auto; font-size: 15.5px; }
+  .pv-nav a { color: inherit; text-decoration: none; opacity: .8; }
+  .pv-cart { position: relative; display: inline-flex; width: 40px; height: 40px; align-items: center; justify-content: center; }
+  .pv-cart b { position: absolute; top: 0; right: -2px; min-width: 20px; height: 20px; border-radius: 10px; background: #1f3c88; color: #fff; font-size: 12px; display: grid; place-items: center; padding: 0 5px; }
+  .pv-cart b[data-cart-count="0"] { display: none; }
+  .pv-foot { background: #1d1f21; color: #cfd6d1; padding: 36px 0; font-size: 15px; }
+  .pv-foot a { color: #fff; }
+  .pv-foot p { margin: 0 0 6px; }
+  @media (max-width: 700px) { .pv-nav { display: none; } .pv-head .ec-wrap { justify-content: space-between; } }
+</style>
+<script>window.EC_PREVIEW = true;</script>
+</head>
+<body>
+<p class="pv-note">Live preview of four custom Shopify sections, rendered from the real Liquid files with made-up products. <a href="https://github.com/vaibhav-kumar-dev/ember-clay-shopify-sections">See the code</a></p>
+
+<div
+  class="ec-announce"
+  id="ec-announce-announce"
+  data-ec-countdown
+  data-ends="2026-12-24T23:59:00-06:00"
+  data-key="ec-announce-announce"
+  style="--ec-bg: #1f3c88; --ec-fg: #ffffff;"
+>
+  <p class="ec-announce__text">
+    <span>Winter kiln sale: 20% off everything</span>
+    <span class="ec-announce__clock" data-clock></span><a href="#bundle">Build a set</a></p>
+  <button type="button" class="ec-announce__close" aria-label="Close" data-dismiss>&times;</button>
+</div>
+<script src="assets/ec-countdown.js" defer></script>
+
+
+
+<header class="pv-head">
+  <div class="ec-wrap">
+    <a class="pv-logo" href="#">Ember <span>&amp;</span> Clay</a>
+    <nav class="pv-nav" aria-label="Main"><a href="#scene">Shop the table</a><a href="#bundle">Starter sets</a><a href="#faq">Care</a></nav>
+    <span class="pv-cart" aria-label="Cart">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+      <b data-cart-count="0">0</b>
+    </span>
+  </div>
+</header>
+<main>
+  <div id="scene">
+<section class="ec-scene" id="ec-scene-scene" data-ec-scene data-cart-add="/cart/add">
+  <div class="ec-wrap">
+    <header class="ec-scene__head">
+      <h2 class="ec-h2">Set the table</h2><p>Tap a dot to see the piece and add it.</p></header>
+    <div class="ec-scene__stage"><img src="assets/scene.svg" alt="" class="ec-scene__img" loading="lazy"><div class="ec-spot" style="--x: 22%; --y: 58%;" >
+          <button
+            type="button"
+            class="ec-spot__dot"
+            aria-expanded="false"
+            aria-controls="ec-pop-s1"
+            aria-label="Tide mug, $28"
+          ><span aria-hidden="true">+</span></button>
+          <div class="ec-pop" id="ec-pop-s1" hidden>
+            <img src="assets/products/tide-mug.svg" alt="Tide mug, handmade stoneware" class="ec-pop__img" loading="lazy">
+            <div class="ec-pop__body">
+              <a class="ec-pop__title" href="#tide-mug">Tide mug</a>
+              <span class="ec-pop__price">$28.00</span><button type="button" class="ec-btn ec-btn--small" data-add-variant="41000" data-price="2800">Add to cart</button></div>
+          </div>
+        </div><div class="ec-spot" style="--x: 45%; --y: 66%;" >
+          <button
+            type="button"
+            class="ec-spot__dot"
+            aria-expanded="false"
+            aria-controls="ec-pop-s2"
+            aria-label="Harbor bowl, $34"
+          ><span aria-hidden="true">+</span></button>
+          <div class="ec-pop" id="ec-pop-s2" hidden>
+            <img src="assets/products/harbor-bowl.svg" alt="Harbor bowl, handmade stoneware" class="ec-pop__img" loading="lazy">
+            <div class="ec-pop__body">
+              <a class="ec-pop__title" href="#harbor-bowl">Harbor bowl</a>
+              <span class="ec-pop__price">$34.00</span><button type="button" class="ec-btn ec-btn--small" data-add-variant="41003" data-price="3400">Add to cart</button></div>
+          </div>
+        </div><div class="ec-spot" style="--x: 65%; --y: 77%;" >
+          <button
+            type="button"
+            class="ec-spot__dot"
+            aria-expanded="false"
+            aria-controls="ec-pop-s3"
+            aria-label="Dune plate, $30"
+          ><span aria-hidden="true">+</span></button>
+          <div class="ec-pop ec-pop--left" id="ec-pop-s3" hidden>
+            <img src="assets/products/dune-plate.svg" alt="Dune plate, handmade stoneware" class="ec-pop__img" loading="lazy">
+            <div class="ec-pop__body">
+              <a class="ec-pop__title" href="#dune-plate">Dune plate</a>
+              <span class="ec-pop__price">$30.00</span><button type="button" class="ec-btn ec-btn--small" data-add-variant="41005" data-price="3000">Add to cart</button></div>
+          </div>
+        </div><div class="ec-spot" style="--x: 82%; --y: 40%;" >
+          <button
+            type="button"
+            class="ec-spot__dot"
+            aria-expanded="false"
+            aria-controls="ec-pop-s4"
+            aria-label="Reed vase, $48"
+          ><span aria-hidden="true">+</span></button>
+          <div class="ec-pop ec-pop--left" id="ec-pop-s4" hidden>
+            <img src="assets/products/reed-vase.svg" alt="Reed vase, handmade stoneware" class="ec-pop__img" loading="lazy">
+            <div class="ec-pop__body">
+              <a class="ec-pop__title" href="#reed-vase">Reed vase</a>
+              <span class="ec-pop__price">$48.00</span><span class="ec-pop__sold">Sold out</span></div>
+          </div>
+        </div></div>
+  </div>
+</section>
+<script src="assets/ec-cart.js" defer></script>
+<script src="assets/ec-scene.js" defer></script>
+
+
+</div>
+  <div id="bundle"><section
+  class="ec-bundle"
+  id="ec-bundle-bundle"
+  data-ec-bundle
+  data-bundle-name="starter-set"
+  data-max="4"
+  data-tiers='[{"qty":2,"pct":10},{"qty":3,"pct":15}]'
+  data-cart-add="/cart/add"
+  style="--ec-accent: #1f3c88;"
+>
+  <div class="ec-wrap">
+    <header class="ec-bundle__head">
+      <h2 class="ec-h2">Build a starter set</h2>
+      <p>Mix and match any pieces. The more you pick, the more you save.</p>
+      <ol class="ec-tiers" aria-label="Savings">
+        <li data-tier="0"><b>2 pieces</b> save 10%</li>
+        <li data-tier="1"><b>3 pieces</b> save 15%</li>
+      </ol>
+    </header>
+
+    <div class="ec-bundle__body">
+      <fieldset class="ec-bundle__grid">
+        <legend class="ec-visually-hidden">Choose your pieces</legend><label class="ec-pick">
+            <input
+              type="checkbox"
+              value="41000"
+              data-price="2800"
+              data-title="Tide mug"
+              
+            >
+            <span class="ec-pick__media">
+              <img src="assets/products/tide-mug.svg" alt="Tide mug, handmade stoneware" loading="lazy">
+              <span class="ec-pick__tick" aria-hidden="true"></span>
+            </span>
+            <span class="ec-pick__title">Tide mug</span>
+            <span class="ec-pick__meta">$28.00</span>
+          </label><label class="ec-pick">
+            <input
+              type="checkbox"
+              value="41001"
+              data-price="2800"
+              data-title="Moss mug"
+              
+            >
+            <span class="ec-pick__media">
+              <img src="assets/products/moss-mug.svg" alt="Moss mug, handmade stoneware" loading="lazy">
+              <span class="ec-pick__tick" aria-hidden="true"></span>
+            </span>
+            <span class="ec-pick__title">Moss mug</span>
+            <span class="ec-pick__meta">$28.00</span>
+          </label><label class="ec-pick">
+            <input
+              type="checkbox"
+              value="41002"
+              data-price="2600"
+              data-title="Ash mug"
+              
+            >
+            <span class="ec-pick__media">
+              <img src="assets/products/ash-mug.svg" alt="Ash mug, handmade stoneware" loading="lazy">
+              <span class="ec-pick__tick" aria-hidden="true"></span>
+            </span>
+            <span class="ec-pick__title">Ash mug</span>
+            <span class="ec-pick__meta">$26.00</span>
+          </label><label class="ec-pick">
+            <input
+              type="checkbox"
+              value="41003"
+              data-price="3400"
+              data-title="Harbor bowl"
+              
+            >
+            <span class="ec-pick__media">
+              <img src="assets/products/harbor-bowl.svg" alt="Harbor bowl, handmade stoneware" loading="lazy">
+              <span class="ec-pick__tick" aria-hidden="true"></span>
+            </span>
+            <span class="ec-pick__title">Harbor bowl</span>
+            <span class="ec-pick__meta">$34.00</span>
+          </label><label class="ec-pick">
+            <input
+              type="checkbox"
+              value="41004"
+              data-price="3400"
+              data-title="Fern bowl"
+              
+            >
+            <span class="ec-pick__media">
+              <img src="assets/products/fern-bowl.svg" alt="Fern bowl, handmade stoneware" loading="lazy">
+              <span class="ec-pick__tick" aria-hidden="true"></span>
+            </span>
+            <span class="ec-pick__title">Fern bowl</span>
+            <span class="ec-pick__meta">$34.00</span>
+          </label><label class="ec-pick">
+            <input
+              type="checkbox"
+              value="41005"
+              data-price="3000"
+              data-title="Dune plate"
+              
+            >
+            <span class="ec-pick__media">
+              <img src="assets/products/dune-plate.svg" alt="Dune plate, handmade stoneware" loading="lazy">
+              <span class="ec-pick__tick" aria-hidden="true"></span>
+            </span>
+            <span class="ec-pick__title">Dune plate</span>
+            <span class="ec-pick__meta">$30.00</span>
+          </label><label class="ec-pick">
+            <input
+              type="checkbox"
+              value="41006"
+              data-price="3000"
+              data-title="Night plate"
+              
+            >
+            <span class="ec-pick__media">
+              <img src="assets/products/night-plate.svg" alt="Night plate, handmade stoneware" loading="lazy">
+              <span class="ec-pick__tick" aria-hidden="true"></span>
+            </span>
+            <span class="ec-pick__title">Night plate</span>
+            <span class="ec-pick__meta">$30.00</span>
+          </label><label class="ec-pick is-sold-out">
+            <input
+              type="checkbox"
+              value="41007"
+              data-price="4800"
+              data-title="Reed vase"
+              disabled
+            >
+            <span class="ec-pick__media">
+              <img src="assets/products/reed-vase.svg" alt="Reed vase, handmade stoneware" loading="lazy">
+              <span class="ec-pick__tick" aria-hidden="true"></span>
+            </span>
+            <span class="ec-pick__title">Reed vase</span>
+            <span class="ec-pick__meta">Sold out</span>
+          </label></fieldset>
+
+      <aside class="ec-bundle__summary" aria-live="polite">
+        <p class="ec-bundle__count" data-count>Pick up to 4 pieces</p>
+        <ul class="ec-bundle__list" data-list></ul>
+        <dl class="ec-bundle__totals">
+          <div><dt>Pieces</dt><dd data-subtotal>$0.00</dd></div>
+          <div class="ec-bundle__save" data-save-row hidden><dt>Bundle saving</dt><dd data-save></dd></div>
+          <div class="ec-bundle__total"><dt>You pay</dt><dd data-total>$0.00</dd></div>
+        </dl>
+        <p class="ec-bundle__hint" data-hint>Add 2 pieces to save 10%.</p>
+        <button type="button" class="ec-btn" data-add disabled>Add set to cart</button>
+        <p class="ec-bundle__msg" data-msg role="status"></p><div class="ec-ship" data-ec-ship data-threshold="7500">
+  <p class="ec-ship__text" data-ship-text>Spend <b>$75.00</b> more for free shipping</p>
+  <div class="ec-ship__bar" aria-hidden="true"><span data-ship-fill style="width: 0%"></span></div>
+</div>
+</aside>
+    </div>
+  </div>
+</section>
+<script src="assets/ec-cart.js" defer></script>
+<script src="assets/ec-bundle.js" defer></script>
+
+
+</div>
+  <div id="faq">
+<section class="ec-faq" id="ec-faq-faq">
+  <div class="ec-wrap ec-faq__wrap">
+    <header>
+      <h2 class="ec-h2">Good to know</h2><p>Everything is thrown by hand in small batches.</p></header>
+    <div class="ec-faq__list"><details class="ec-faq__item"  open>
+          <summary>Is it dishwasher safe?</summary>
+          <div class="ec-faq__answer"><p>Yes. Every piece is fired to 1,240°C and is safe in the dishwasher and the microwave.</p></div>
+        </details><details class="ec-faq__item" >
+          <summary>Why does my mug look a little different from the photo?</summary>
+          <div class="ec-faq__answer"><p>Each glaze moves in the kiln, so no two pieces match exactly. That is the point of handmade.</p></div>
+        </details><details class="ec-faq__item" >
+          <summary>How does the set saving work?</summary>
+          <div class="ec-faq__answer"><p>Pick two or more pieces in the set builder. The saving is applied automatically at checkout.</p></div>
+        </details><details class="ec-faq__item" >
+          <summary>Do you ship outside the US?</summary>
+          <div class="ec-faq__answer"><p>We ship to Canada and the UK. Orders over $75 ship free in the US.</p></div>
+        </details></div>
+  </div><script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [{
+              "@type": "Question",
+              "name": "Is it dishwasher safe?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every piece is fired to 1,240°C and is safe in the dishwasher and the microwave." }
+            },{
+              "@type": "Question",
+              "name": "Why does my mug look a little different from the photo?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Each glaze moves in the kiln, so no two pieces match exactly. That is the point of handmade." }
+            },{
+              "@type": "Question",
+              "name": "How does the set saving work?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Pick two or more pieces in the set builder. The saving is applied automatically at checkout." }
+            },{
+              "@type": "Question",
+              "name": "Do you ship outside the US?",
+              "acceptedAnswer": { "@type": "Answer", "text": "We ship to Canada and the UK. Orders over $75 ship free in the US." }
+            }]
+      }
+    </script></section>
+
+
+</div>
+</main>
+<footer class="pv-foot">
+  <div class="ec-wrap">
+    <p>Ember &amp; Clay, its products and prices are made up for this demo.</p>
+    <p>Sections built by Vaibhav Kumar. Code on <a href="https://github.com/vaibhav-kumar-dev/ember-clay-shopify-sections">GitHub</a>.</p>
+  </div>
+</footer>
+<script>
+  document.addEventListener("ec:cart", function (e) {
+    var b = document.querySelector(".pv-cart b");
+    b.textContent = e.detail.item_count;
+    b.setAttribute("data-cart-count", e.detail.item_count);
+  });
+</script>
+</body>
+</html>
